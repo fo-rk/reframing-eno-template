@@ -20,7 +20,7 @@ const main=palette.main||'#775288',light=palette.light||'#a2f6c7',dark=palette.d
 @media(min-width:768px){.navigation{padding:20px 40px;font-size:16px}.article{padding:80px 40px;font-size:20px}.article h1{font-size:60px}}
 @media(max-width:767px){.tiles{grid-template-columns:1fr;grid-template-rows:auto}.tile{padding:32px}.title-tile{aspect-ratio:1}.photo{aspect-ratio:4/5;padding:0}.featured{grid-column:auto;min-height:320px}.partners{min-height:320px}.article .media-text{grid-template-columns:1fr}}
 </style>
-</head><body style={`--main:${main};--light:${light};--dark:${dark};--intro:color-mix(in srgb,${light} 87%,white);--paper:${palette.white||'#f6f6f4'}`}>
+</head><body style={`--main:${main};--light:${light};--dark:${dark};--intro:rgb(from ${light} calc(r + 12) calc(g + 9) calc(b + 11));--paper:${palette.white||'#f6f6f4'}`}>
 <svg width="0" height="0" aria-hidden="true"><filter id="hand-ink"><feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -0.2126 -0.7152 -0.0722 1 0"/><feFlood flood-color="#8b2c27"/><feComposite operator="in" in2="SourceGraphic"/></filter></svg>
 {home?<main class="tiles">
 <section class="tile title-tile"><h1>{(config.titleLines||site.name.split(' ')).map(line=><span>{line}</span>)}</h1>{config.leftHand&&<img class="hand left" src={config.leftHand} alt=""/>}{config.rightHand&&<img class="hand right" src={config.rightHand} alt=""/>}</section>
