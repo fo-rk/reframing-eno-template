@@ -1,0 +1,7 @@
+---
+import {getCollection} from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+export async function getStaticPaths(){return (await getCollection('pages')).map(({data})=>({params:{path:data.route||undefined},props:{page:data}}));}
+const {page}=Astro.props;
+---
+<Layout {page}/>
