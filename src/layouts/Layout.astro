@@ -25,8 +25,9 @@ const main=palette.main||'#775288',light=palette.light||'#a2f6c7',dark=palette.d
 @media(max-width:639px){.title-tile{padding:12px}.featured{padding:20px}.pills{gap:8px}.partners ul{gap:24px}.navigation{column-gap:24px}}
 .intro-content p+p{margin-top:24px}.intro-content img{height:auto}.intro-content .author-byline{display:none}
 .diary-stack .image-block{margin:40px 0 24px}.diary-stack .image-block img{max-height:none;max-width:100%;height:auto}.entry-categories{font:400 14px/1.5 "DM Sans",sans-serif}.pilot-diaries{margin-top:48px}.pilot-diaries ul{display:grid;gap:16px}
+body.standard-page{background:#fff;color:var(--dark)}
 </style>
-</head><body style={`--main:${main};--light:${light};--dark:${dark};--intro:rgb(from ${light} calc(r + 12) calc(g + 9) calc(b + 11));--paper:${palette.white||'#f6f6f4'}`}>
+</head><body class={home?undefined:'standard-page'} style={`--main:${main};--light:${light};--dark:${dark};--intro:rgb(from ${light} calc(r + 12) calc(g + 9) calc(b + 11));--paper:${palette.white||'#f6f6f4'}`}>
 <svg style="position:absolute" width="0" height="0" aria-hidden="true"><filter id="hand-ink" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -0.2126 -0.7152 -0.0722 1 0" result="silhouette"/><feFlood flood-color="#8b2c27" result="ink"/><feComposite in="ink" in2="silhouette" operator="in"/></filter></svg>
 {home?<><main class="tiles">
 <section class="tile title-tile"><div class="title-wrap"><h1>{(config.titleLines||site.name.split(' ')).map(line=><span>{line}</span>)}</h1><svg class="hands" aria-hidden="true" viewBox="0 0 600 320"><g data-left-hand><g style="transform:rotate(3deg);transform-origin:293.5px 255.5px">{config.leftHand&&<image href={config.leftHand} width="587" height="511" filter="url(#hand-ink)"/>}</g></g><g data-right-hand><g style="transform:rotate(5deg);transform-origin:0 0">{config.rightHand&&<image href={config.rightHand} width="648" height="762" filter="url(#hand-ink)"/>}</g></g></svg></div></section>
