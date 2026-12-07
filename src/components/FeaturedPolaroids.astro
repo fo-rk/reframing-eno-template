@@ -1,0 +1,36 @@
+---
+const {entries=[],pages=[],href}=Astro.props;
+const absolute=(value,route)=>new URL(value,'https://template.invalid/'+route+'/').pathname;
+const pools=entries.filter(entry=>entry.categories?.includes('Visualising Young Parenthood')).map(entry=>{
+ const page=pages.find(page=>'/'+page.route+'/'===entry.href);
+ return [...(page?.main||'').matchAll(/<img\b[^>]*src="([^"]+)"[^>]*>/g)].map(match=>({src:absolute(match[1],page.route),name:entry.alias||entry.title}));
+});
+const photos=[],seen=new Set();
+for(let round=0;round<Math.max(0,...pools.map(pool=>pool.length))&&photos.length<8;round++)for(const pool of pools){const photo=pool[round];if(photo&&!seen.has(photo.src)&&photos.length<8){seen.add(photo.src);photos.push(photo);}}
+---
+{photos.length>0&&<div class="featured-polaroids" data-polaroid-stream>
+ <div class="polaroid-window">
+  <div class="polaroid-stream">{[0,1].map(copy=><div class="polaroid-cycle" aria-hidden={copy===1?'true':undefined}>{photos.map((photo,index)=><figure class="featured-polaroid" style={`--tilt:${[-3,2,-1,3,-2,1,2,-3][index]}deg;--scale:${[1.08,.72,.92,1.04,.78,1.1,.86,.96][index]};--shift:${[-3,4,-2,3,-4,2,4,-1][index]}%`}>
+   <img src={photo.src} alt="" width="400" height="400" decoding="async" loading={index<2?'eager':'lazy'}/><figcaption>{photo.name}</figcaption>
+  </figure>)}</div>)}</div>
+ </div>
+ <button class="stream-pause" type="button" aria-pressed="false" aria-label="Pause photo animation">Pause</button>
+</div>}
+<style>
+.featured-polaroids{position:relative;min-width:0;height:100%;overflow:hidden}
+.polaroid-window{display:block;height:100%;overflow:hidden;color:inherit;text-decoration:none}
+.polaroid-stream{animation:polaroid-rise 160s linear infinite;will-change:transform}
+.polaroid-cycle{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:100px 20px;padding:24px 24px 76px}
+.featured-polaroid{flex:none;box-sizing:border-box;width:100%;max-width:320px;margin:0;padding:10px 10px 20px;border:1px solid currentColor;background:#fff;transform:translate(var(--shift),var(--offset,0px)) rotate(var(--tilt)) scale(var(--scale));box-shadow:0 3px 8px #0000000a}
+.featured-polaroid:nth-child(even){--offset:80px}
+.featured-polaroid img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+.featured-polaroid figcaption{text-align:center;font:400 16px/1.3 Literata,Georgia,serif;padding-top:16px}
+.stream-pause{position:absolute;right:12px;bottom:12px;z-index:2;border:1px solid currentColor;background:var(--paper);color:inherit;font:inherit;font-size:12px;padding:5px 10px;cursor:pointer}
+.featured-polaroids[data-paused] .polaroid-stream,.polaroid-window:focus-visible .polaroid-stream{animation-play-state:paused}
+@keyframes polaroid-rise{to{transform:translateY(-50%)}}
+@media(max-width:767px){.featured-polaroids{height:400px}.featured-polaroid{max-width:280px}}
+@media(prefers-reduced-motion:reduce){.polaroid-stream{animation:none;transform:none}.stream-pause{display:none}}
+</style>
+<script is:inline>
+document.querySelectorAll('[data-polaroid-stream]').forEach(stream=>{const button=stream.querySelector('button');button?.addEventListener('click',()=>{const paused=stream.toggleAttribute('data-paused');button.setAttribute('aria-pressed',String(paused));button.setAttribute('aria-label',paused?'Resume photo animation':'Pause photo animation');button.textContent=paused?'Resume':'Pause';});});
+</script>

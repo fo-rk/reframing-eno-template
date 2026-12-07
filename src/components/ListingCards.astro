@@ -1,0 +1,25 @@
+---
+const {listing}=Astro.props;
+function dateLabel(value){const date=new Date(value);if(!value||Number.isNaN(date.getTime()))return '';const parts=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).formatToParts(date);const part=type=>parts.find(p=>p.type===type)?.value;return `${part('day')} ${part('month')}, ${part('year')}`;}
+---
+<h1>{listing.title}</h1>
+{listing.introduction&&<div class="listing-introduction" set:html={listing.introduction}/>}
+<div class="listing-cards">{listing.items.map(item=><article class="listing-card">
+ {item.image&&<a href={item.href} tabindex="-1" aria-hidden="true"><img src={item.image.src} srcset={item.image.srcset||undefined} alt={item.image.alt||''} width={item.image.width} height={item.image.height} loading="lazy" sizes="(min-width:768px) 30vw, 100vw"/></a>}
+ <div class="listing-card-copy"><h2><a href={item.href}>{item.title}</a></h2>
+ {item.subtitle&&<p class="listing-authors">{item.subtitle}</p>}
+ {dateLabel(item.date)&&<p class="listing-date"><strong>Published</strong> <time datetime={item.date}>{dateLabel(item.date)}</time></p>}
+ {item.excerpt&&<p>{item.excerpt}</p>}</div>
+</article>)}</div>
+{!listing.items.length&&<p>Nothing published yet.</p>}
+<style is:global>
+.article .listing-introduction{margin-bottom:40px}
+.listing-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.article .listing-card{border:1px solid currentColor;min-width:0}
+.article .listing-card img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;margin:0;border-bottom:1px solid currentColor}
+.listing-card-copy{padding:24px}
+.article .listing-card h2{font-size:26px;line-height:1.3;margin:0 0 16px;overflow-wrap:anywhere}
+.article .listing-card h2 a{text-decoration:none}
+.article .listing-card p{margin:12px 0 0;font-size:16px}
+@media(max-width:767px){.listing-cards{grid-template-columns:1fr}}
+</style>

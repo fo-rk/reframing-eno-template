@@ -4,5 +4,6 @@ import Layout from '../layouts/Layout.astro';
 import site from 'eno:site';
 export async function getStaticPaths(){return (await getCollection('pages')).map(({data})=>({params:{path:data.route||undefined},props:{page:data}}));}
 const {page}=Astro.props;
+const pages=(await getCollection('pages')).map(({data})=>data);
 ---
-<Layout {page} {site}/>
+<Layout {page} {site} {pages}/>

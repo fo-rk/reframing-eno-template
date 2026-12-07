@@ -1,0 +1,13 @@
+---
+const {site,introduction='',home=false,showPhoto=true}=Astro.props;
+const config=site.reframing||{},navigation=site.navigation||[];
+const Title=home?'h1':'p';
+---
+<section class="tile title-tile"><div class="title-wrap"><a class="title-home" href="/" aria-label={`${site.name} home`}><Title class="site-title">{(config.titleLines||site.name.split(' ')).map(line=><span>{line}</span>)}</Title></a><svg class="hands" aria-hidden="true" viewBox="0 0 600 320"><g data-left-hand><g style="transform:rotate(3deg);transform-origin:293.5px 255.5px">{config.leftHand&&<image href={config.leftHand} width="587" height="511" filter="url(#hand-ink)"/>}</g></g><g data-right-hand><g style="transform:rotate(5deg);transform-origin:0 0">{config.rightHand&&<image href={config.rightHand} width="648" height="762" filter="url(#hand-ink)"/>}</g></g></svg></div></section>
+<section class="tile intro"><div class="intro-content">{introduction?<Fragment set:html={introduction}/>:<p><em>{site.name}</em> {config.introduction||'explores everyday family life through the experiences of children and their parents.'}</p>}</div><nav class="pills" aria-label="Main">{navigation.map(link=><div class="nav-item"><a class="pill" href={link.href}>{link.label}</a>{link.children?.length>0&&<ul class="nav-subpages">{link.children.map(child=><li><a href={child.href}>{child.label}</a></li>)}</ul>}</div>)}</nav></section>
+{showPhoto&&<section class="tile photo"><svg class="paper-grain" aria-hidden="true"><rect width="100%" height="100%" filter="url(#grain)"/></svg>{config.photo&&<img src={config.photo} alt={config.photoAlt||'Family life'} fetchpriority="high"/>}</section>}
+
+<style is:inline>
+.site-sidebar .nav-subpages{list-style:none;padding:0 0 0 12px;margin:12px 0 0;display:grid;gap:12px;font:inherit}
+.site-sidebar .nav-subpages a{text-decoration:underline;text-underline-offset:4px}
+</style>

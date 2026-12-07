@@ -1,0 +1,12 @@
+---
+const {authors=[],date,dateLabel}=Astro.props;
+---
+{authors.length>0&&<div class="author-byline author-cards">{authors.map(author=><a class="author-credit" href={author.href}>
+ {author.photo&&<img src={author.photo} alt="" width="64" height="64" loading="lazy"/>}
+ <span class="author-details"><span set:html={author.name}/>{(author.organisation||author.role)&&<span class="author-role" set:html={[author.organisation,author.role].filter(Boolean).join(" · ")}/>}{date&&<time class="post-published" datetime={date}>{dateLabel}</time>}</span>
+</a>)}</div>}
+<style is:global>
+.article .author-cards{display:flex;flex-wrap:wrap;gap:24px;margin:24px 0 32px}
+.article .author-cards .author-credit{display:flex;align-items:center;text-decoration:none;gap:20px}
+.article .author-cards .author-role{font:400 16px/1.5 'DM Sans',sans-serif}
+</style>
