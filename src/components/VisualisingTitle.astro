@@ -20,7 +20,7 @@ const {title}=Astro.props;
 </script>
 <style is:inline>
 .visualising-title{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;min-height:75svh;margin:-96px -48px 48px;padding:64px 48px;background:#fff}
-.article .visualising-title h1{position:relative;z-index:1;margin:0;font:400 clamp(44px,5.5vw,88px)/1.08 Literata,Georgia,serif;letter-spacing:-.035em;max-width:14ch;text-wrap:balance}
+.article .visualising-title h1{position:relative;z-index:1;margin:0;font:400 clamp(44px,5.5vw,88px)/1.08 var(--font-heading,Literata,Georgia,serif);letter-spacing:-.035em;max-width:14ch;text-wrap:balance}
 .visualising-cloud{position:absolute;z-index:2;display:block;pointer-events:none;background:var(--light);mix-blend-mode:multiply;aspect-ratio:774/573;mask-image:url('/theme/cloud.jpeg');mask-mode:luminance;mask-repeat:no-repeat;mask-size:400% 300%}
 .visualising-cloud.cloud-left{width:88%;left:-34%;top:-12%;mask-position:0 0;transform:rotate(-12deg)}
 .visualising-cloud.cloud-right{width:120%;right:-48%;bottom:-18%;mask-position:66.6667% 50%;transform:rotate(12deg)}

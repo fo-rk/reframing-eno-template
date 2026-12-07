@@ -8,5 +8,5 @@ const {authors=[],date,dateLabel}=Astro.props;
 <style is:global>
 .article .author-cards{display:flex;flex-wrap:wrap;gap:24px;margin:24px 0 32px}
 .article .author-cards .author-credit{display:flex;align-items:center;text-decoration:none;gap:20px}
-.article .author-cards .author-role{font:400 16px/1.5 'DM Sans',sans-serif}
+.article .author-cards .author-role{font:400 16px/1.5 var(--font-body,'DM Sans',sans-serif)}
 </style>

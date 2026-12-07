@@ -24,7 +24,7 @@ for(let round=0;round<Math.max(0,...pools.map(pool=>pool.length))&&photos.length
 .featured-polaroid{flex:none;box-sizing:border-box;width:100%;max-width:320px;margin:0;padding:10px 10px 20px;border:1px solid currentColor;background:#fff;transform:translate(var(--shift),var(--offset,0px)) rotate(var(--tilt)) scale(var(--scale));box-shadow:0 3px 8px #0000000a}
 .featured-polaroid:nth-child(even){--offset:80px}
 .featured-polaroid img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
-.featured-polaroid figcaption{text-align:center;font:400 16px/1.3 Literata,Georgia,serif;padding-top:16px}
+.featured-polaroid figcaption{text-align:center;font:400 16px/1.3 var(--font-heading,Literata,Georgia,serif);padding-top:16px}
 .stream-pause{position:absolute;right:12px;bottom:12px;z-index:2;border:1px solid currentColor;background:var(--paper);color:inherit;font:inherit;font-size:12px;padding:5px 10px;cursor:pointer}
 .featured-polaroids[data-paused] .polaroid-stream,.polaroid-window:focus-visible .polaroid-stream{animation-play-state:paused}
 @keyframes polaroid-rise{to{transform:translateY(-50%)}}

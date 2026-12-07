@@ -1,22 +1,14 @@
 # Template notes
 
-## Colour trial — 4 December 2026
+## Shared project style — 7 December 2026
 
-Previous palette (from Eno Style settings):
+The approved pink (`#af2870`), pale green (`#def0b7`) and dark teal (`#104651`)
+now live in Eno's shared Style settings, with Literata headings, DM Sans body
+text and square controls. The participant app and this template consume the
+same identity CSS and font files. Colours are no longer overridden here.
+The Fredoka wordmark remains part of the logo artwork.
 
-| Role | Previous | Current trial |
-| --- | --- | --- |
-| Light purple / main | `#775288` | `#af2870` |
-| Green / light | `#a2f6c7` | `#def0b7` |
-| Dark blue / dark | `#06225d` | `#104651` |
-
-The trial palette is temporarily set in `src/layouts/Layout.astro`, overriding the three project colours. Eno Style settings are unchanged. The intro tint continues to derive from the green. To restore project-controlled colours, use:
-
-```js
-const main=palette.main||'#775288',light=palette.light||'#a2f6c7',dark=palette.dark||'#06225d';
-```
-
-The `?debug=1` controls can still override these colours for the browser session; Reset colours restores the current trial palette.
+The `?debug=1` controls are temporary browser-session overrides only.
 
 ## Homepage feature — 4 December 2026
 
