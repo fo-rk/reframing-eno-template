@@ -89,15 +89,15 @@ body.standard-page{background:#fff;color:var(--dark)}
 .title-tile .site-title{font-family:Fredoka,sans-serif;font-weight:700}
 .title-home{display:block;color:inherit;text-decoration:none}
 .inner-page{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;min-height:100dvh}
-.inner-page{--sidebar-block-height:50dvh}
+.inner-page{--sidebar-block-height:50dvh;--content-inline-padding:48px}
 .site-sidebar{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,var(--sidebar-block-height)));min-width:0}
 .site-sidebar .title-wrap{width:62%}
 .site-sidebar .title-tile{padding:24px}
 .inner-content{grid-column:2 / 4;min-width:0}
-.inner-content>.article,.inner-content .home-content{width:100%;max-width:none;margin:0;padding:96px 48px}
+.inner-content>.article,.inner-content .home-content{width:100%;max-width:none;margin:0;padding:96px var(--content-inline-padding)}
 .inner-content>.footer{max-width:none}
 
-@media(max-width:767px){.inner-page{grid-template-columns:minmax(0,1fr)}.site-sidebar{grid-template-rows:auto}.site-sidebar .title-tile{aspect-ratio:1}.site-sidebar .intro{min-height:0;overflow:visible}.inner-content{grid-column:1}.inner-content>.article,.inner-content .home-content{padding:48px 24px}.inner-content .people-block[data-layout=grid]{grid-template-columns:1fr}}
+@media(max-width:767px){.inner-page{--content-inline-padding:24px;grid-template-columns:minmax(0,1fr)}.site-sidebar{grid-template-rows:auto}.site-sidebar .title-tile{aspect-ratio:1}.site-sidebar .intro{min-height:0;overflow:visible}.inner-content{grid-column:1}.inner-content>.article,.inner-content .home-content{padding:48px var(--content-inline-padding)}.inner-content .people-block[data-layout=grid]{grid-template-columns:1fr}}
 
 /* Keep the logo and introduction in the left column on every page. */
 .tiles>.site-sidebar{grid-column:1;grid-row:1 / 3}
