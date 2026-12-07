@@ -89,7 +89,8 @@ body.standard-page{background:#fff;color:var(--dark)}
 .title-tile .site-title{font-family:Fredoka,sans-serif;font-weight:700}
 .title-home{display:block;color:inherit;text-decoration:none}
 .inner-page{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;min-height:100dvh}
-.site-sidebar{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,50dvh));min-width:0}
+.inner-page{--sidebar-block-height:50dvh}
+.site-sidebar{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,var(--sidebar-block-height)));min-width:0}
 .site-sidebar .title-wrap{width:62%}
 .site-sidebar .title-tile{padding:24px}
 .inner-content{grid-column:2 / 4;min-width:0}

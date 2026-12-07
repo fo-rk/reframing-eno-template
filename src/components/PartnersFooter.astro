@@ -5,17 +5,17 @@ const {site}=Astro.props;
  <div class="partners"><ul>{(site.partners||[]).map(partner=><li><small>{partner.label}</small><a href={partner.href}>{partner.image?<div class="partner-logo"><div><img src={partner.image} alt={partner.name}/></div></div>:partner.name}</a></li>)}</ul></div>
 </footer>
 <style is:inline>
-.partners-footer{width:100%;padding:40px 32px 24px;border-top:1px solid var(--dark);background:transparent;color:var(--dark)}
-.partners-footer .partners{min-height:calc(50dvh - 104px);background:none;color:var(--dark)}
-.partners-footer .partners ul{grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:32px}
-.partners-footer .partners li{min-width:0}
+.partners-footer{width:100%;min-height:var(--sidebar-block-height,50dvh);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:center;padding:clamp(12px,3dvh,24px) 32px;border-top:1px solid var(--dark);background:transparent;color:var(--dark)}
+.partners-footer .partners{grid-column:2;min-height:0;background:none;color:var(--dark)}
+.partners-footer .partners ul{grid-template-columns:minmax(0,1fr);align-items:center;gap:clamp(16px,3dvh,32px)}
+.partners-footer .partners li{min-width:0;gap:8px}
 .partners-footer .partner-logo>div{background:var(--dark)}
 .partners-footer .partners small{font:400 16px/1.5 var(--font-body,'DM Sans',sans-serif);color:var(--dark)}
-.partners-footer .partners a{max-width:336px;font:400 16px/1.5 var(--font-body,'DM Sans',sans-serif)}
-.partners-footer .partners img{width:336px;max-width:100%;height:clamp(77px,12.6dvh,140px)}
+.partners-footer .partners a{max-width:280px;font:400 16px/1.5 var(--font-body,'DM Sans',sans-serif)}
+.partners-footer .partners img{width:280px;max-width:100%;height:clamp(32px,11.5dvh,140px)}
 .partner-footer-links{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-top:24px;font:400 16px/1.5 var(--font-body,'DM Sans',sans-serif)}
 .partners-footer a{border:0;border-radius:0;padding:0;text-decoration:underline;text-underline-offset:4px}
 .partners-footer a:hover{background:none}
 .partner-footer-links nav{display:flex;flex-wrap:wrap;gap:20px}
-@media(max-width:767px){.partners-footer{padding:32px 24px 24px}.partners-footer .partners ul{grid-template-columns:1fr;gap:40px}.partners-footer .partners{min-height:0}.partners-footer .partners img{height:112px}}
+@media(max-width:767px){.partners-footer{min-height:0;grid-template-columns:minmax(0,1fr);padding:32px 24px 24px}.partners-footer .partners{grid-column:1}.partners-footer .partners ul{gap:40px}.partners-footer .partners img{height:112px}}
 </style>
